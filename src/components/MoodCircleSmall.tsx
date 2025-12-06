@@ -22,15 +22,18 @@ export function MoodCircleSmall() {
         {/* Mood Labels Around Circle */}
         {moods.map((mood) => {
           const radius = 100;
-          const radian = (mood.angle * Math.PI) / 180;
+          // 12시 방향을 0도로, 시계방향으로 회전 (일반 삼각함수 각도로 변환)
+          const radian = ((mood.angle - 90) * Math.PI) / 180;
           const x = Math.cos(radian) * radius;
           const y = Math.sin(radian) * radius;
 
           return (
             <div
               key={mood.name}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+              className="absolute"
               style={{
+                left: '50%',
+                top: '50%',
                 transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
               }}
             >
